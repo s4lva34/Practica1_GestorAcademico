@@ -6,3 +6,25 @@ while True:
     else:
         break
 print(f"Hola, {nombre_usuario}")
+alumnado = []
+while True:
+    print("====GESTOR ACADÉMICO====")
+    print("1. Registrar alumno/a")
+    print("2. Mostrar alumnado")
+    print("3. Mostrar estadísticas")
+    print("4. Buscar alumno/a")
+    print("5. Salir")
+    opcion = input("Elige una opción: ")
+    if opcion == "1":
+        print("Pendiente: Registrar alumno.")
+    elif opcion == "2":
+        print("Pendiente: Mostrar alumno.")
+    elif opcion == "3":
+        print("Pendiente: Mostrar estadísticas.")
+    elif opcion == "4":
+        print("Pendiente: Buscar alumno.")
+    elif opcion == "5":
+        print("Saliendo. ¡Hasta pronto!")
+        break
+    else:
+        print("Opción no válida")
