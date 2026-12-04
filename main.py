@@ -9,14 +9,20 @@ print(f"Hola, {nombre_usuario}")
 alumnado = []
 while True:
     print("====GESTOR ACADÉMICO====")
-    print("1. Registrar alumno/a")
-    print("2. Mostrar alumnado")
-    print("3. Mostrar estadísticas")
-    print("4. Buscar alumno/a")
-    print("5. Salir")
+    print("1. Registrar alumno/a.")
+    print("2. Mostrar alumnado.")
+    print("3. Mostrar estadísticas.")
+    print("4. Buscar alumno/a.")
+    print("5. Salir.")
     opcion = input("Elige una opción: ")
     if opcion == "1":
-        print("Pendiente: Registrar alumno.")
+        while True:
+            nombre_alumno = input("Introduce el nombre del alumno/a: ").strip().capitalize()
+            if nombre_alumno == "":
+                print("Debe introducir un nombre.")
+            else:
+                print(nombre_alumno)
+                break
     elif opcion == "2":
         print("Pendiente: Mostrar alumno.")
     elif opcion == "3":
