@@ -23,17 +23,20 @@ while True:
             else:
                 print(nombre_alumno)
                 break
-        while True:
-            try:
-                nota = float(input("Introduce nota del alumno/a: "))
-            except ValueError:
-                print("Inserte una nota numérica.")
-            else:
-                if nota >= 0 and nota <= 10:
-                    print(nota)
-                    break
+        notas = []
+        for i in range(3):
+            while True:
+                try:
+                    nota = float(input(f"Introduce nota {i + 1} del alumno/a: "))
+                except ValueError:
+                    print("Inserte una nota numérica.")
                 else:
-                    print("Inserte una nota entre 0 y 10.")
+                    if nota >= 0 and nota <= 10:
+                        notas.append(nota)
+                        break
+                    else:
+                        print("Inserte una nota entre 0 y 10.")
+        print(notas)
 
     elif opcion == "2":
         print("Pendiente: Mostrar alumno.")
