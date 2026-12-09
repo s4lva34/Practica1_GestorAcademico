@@ -48,7 +48,11 @@ while True:
     elif opcion == "2":
         for alumno in alumnado:
             media = calcular_media(alumno["notas"])
-            print(f"Nombre: {alumno['nombre']} | Media: {media:.2f}")
+            if media >= 5:
+                resultado = "Aprobado"
+            else:
+                resultado = "Suspenso"
+            print(f"Nombre: {alumno['nombre']} | {resultado} | Media: {media:.2f}")
     elif opcion == "3":
         print("Pendiente: Mostrar estadísticas.")
     elif opcion == "4":
