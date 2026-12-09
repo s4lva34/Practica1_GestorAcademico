@@ -21,7 +21,7 @@ while True:
             if nombre_alumno == "":
                 print("Debe introducir un nombre.")
             else:
-                print(nombre_alumno)
+
                 break
         notas = []
         for i in range(3):
@@ -36,7 +36,9 @@ while True:
                         break
                     else:
                         print("Inserte una nota entre 0 y 10.")
-        print(notas)
+        alumno = {"nombre": nombre_alumno, "notas": notas}
+        alumnado.append(alumno)
+
 
     elif opcion == "2":
         print("Pendiente: Mostrar alumno.")
