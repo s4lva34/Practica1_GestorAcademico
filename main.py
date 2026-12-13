@@ -1,4 +1,4 @@
-from miapp.datos import calcular_media, esta_aprobado, buscar_alumno
+from miapp.datos import calcular_media, esta_aprobado, buscar_alumno, calcular_estadisticas
 from miapp.utilidades import pedir_texto, pedir_nota
 
 nombre_usuario = pedir_texto("¿Cuál es tu nombre? ")
@@ -37,24 +37,14 @@ while True:
         if alumnado == []:
             print("Sin alumnos registrados no hay estadísticas para mostrar.")
         else:
-            suma_medias = 0
-            aprobados = 0
-            suspensos = 0
-            mejor_media = -1
-            nombre_mejor_media = ""
-            for alumno in alumnado:
-                media = calcular_media(alumno["notas"])
-                suma_medias += media
-                if esta_aprobado(media):
-                    aprobados += 1
-                else:
-                    suspensos += 1
-                if mejor_media < media:
-                    mejor_media = media
-                    nombre_mejor_media = alumno["nombre"]
-            print(
-                f"Alumnos registrados: {len(alumnado)} | Media global: {suma_medias / len(alumnado):.2f} | Aprobados: {aprobados} | Suspensos: {suspensos}")
-            print(f"Mejor media: {mejor_media:.2f} | Nombre del alumno: {nombre_mejor_media}")
+            estadisticas = calcular_estadisticas(alumnado)
+            print(f"Alumnos registrados: {estadisticas['total']} | "
+                  f"Media global: {estadisticas['media_global']:.2f} | "
+                  f"Aprobados: {estadisticas['aprobados']} | "
+                  f"Suspensos: {estadisticas['suspensos']}")
+            print(f"Mejor media: {estadisticas['mejor_media']:.2f} | "
+                  f"Nombre del alumno: {estadisticas['mejor_nombre']}")
+
     elif opcion == "4":
         nombre_buscado = input("Introduce el nombre del alumno/a a buscar: ")
         nombre_buscado = nombre_buscado.strip().capitalize()
