@@ -89,6 +89,9 @@ while True:
                 else:
                     resultado = "Suspenso"
                 print(f"Notas del alumno: {alumno['notas']} | Media: {media:.2f} | Resultado: {resultado}")
+                break
+        else:
+            print("Alumno/a no encontrado")
     elif opcion == "5":
         print("Saliendo. ¡Hasta pronto!")
         break
