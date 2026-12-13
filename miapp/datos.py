@@ -5,3 +5,11 @@ def calcular_media(notas):
 
 def esta_aprobado(media):
     return media >= 5
+
+
+def buscar_alumno(alumnado, nombre):
+    for alumno in alumnado:
+        if alumno['nombre'] == nombre:
+            return alumno
+    return None
+

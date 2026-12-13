@@ -1,5 +1,6 @@
-from miapp.datos import calcular_media, esta_aprobado
+from miapp.datos import calcular_media, esta_aprobado, buscar_alumno
 from miapp.utilidades import pedir_texto, pedir_nota
+
 nombre_usuario = pedir_texto("¿Cuál es tu nombre? ")
 print(f"Hola, {nombre_usuario}")
 alumnado = []
@@ -57,17 +58,17 @@ while True:
     elif opcion == "4":
         nombre_buscado = input("Introduce el nombre del alumno/a a buscar: ")
         nombre_buscado = nombre_buscado.strip().capitalize()
-        for alumno in alumnado:
-            if alumno["nombre"] == nombre_buscado:
-                media = calcular_media(alumno['notas'])
-                if esta_aprobado(media):
-                    resultado = "Aprobado"
-                else:
-                    resultado = "Suspenso"
-                print(f"Notas del alumno: {alumno['notas']} | Media: {media:.2f} | Resultado: {resultado}")
-                break
-        else:
+        alumno = buscar_alumno(alumnado, nombre_buscado)
+        if alumno is None:
             print("Alumno/a no encontrado")
+        else:
+            media = calcular_media(alumno['notas'])
+            if esta_aprobado(media):
+                resultado = "Aprobado"
+            else:
+                resultado = "Suspenso"
+            print(f"Notas del alumno: {alumno['notas']} | Media: {media:.2f} | Resultado: {resultado}")
+
     elif opcion == "5":
         print("Saliendo. ¡Hasta pronto!")
         break
