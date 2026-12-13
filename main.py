@@ -21,7 +21,6 @@ while True:
         alumno = {"nombre": nombre_alumno, "notas": notas}
         alumnado.append(alumno)
 
-
     elif opcion == "2":
         if alumnado == []:
             print("No hay alumnos registrados.")

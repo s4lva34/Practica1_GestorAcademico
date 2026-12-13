@@ -1,13 +1,18 @@
+# Los docstrings de este archivo y del de utilidades los he formalizado con IA para que queden mejor redactados
+
 def calcular_media(notas):
+    """Devuelve la media de una lista de notas"""
     # len(notas) para que siempre se divida entre las notas que haya, si coloco / 3 siempre se divide entre 3
     return sum(notas) / len(notas)
 
 
 def esta_aprobado(media):
+    """Devuelve True si la media es 5 o más y False si no"""
     return media >= 5
 
 
 def buscar_alumno(alumnado, nombre):
+    """Busca un alumno por su nombre y devuelve su ficha o None si no está"""
     for alumno in alumnado:
         if alumno['nombre'] == nombre:
             return alumno
@@ -15,6 +20,7 @@ def buscar_alumno(alumnado, nombre):
 
 
 def calcular_estadisticas(alumnado):
+    """Devuelve un diccionario con el total, la media global, aprobados, suspensos y la mejor media"""
     suma_medias = 0
     aprobados = 0
     suspensos = 0
