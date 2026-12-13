@@ -79,7 +79,16 @@ while True:
                 f"Alumnos registrados: {len(alumnado)} | Media global: {suma_medias / len(alumnado):.2f} | Aprobados: {aprobados} | Suspensos: {suspensos}")
             print(f"Mejor media: {mejor_media:.2f} | Nombre del alumno: {nombre_mejor_media}")
     elif opcion == "4":
-        print("Pendiente: Buscar alumno.")
+        nombre_buscado = input("Introduce el nombre del alumno/a a buscar: ")
+        nombre_buscado = nombre_buscado.strip().capitalize()
+        for alumno in alumnado:
+            if alumno["nombre"] == nombre_buscado:
+                media = calcular_media(alumno['notas'])
+                if media >= 5:
+                    resultado = "Aprobado"
+                else:
+                    resultado = "Suspenso"
+                print(f"Notas del alumno: {alumno['notas']} | Media: {media:.2f} | Resultado: {resultado}")
     elif opcion == "5":
         print("Saliendo. ¡Hasta pronto!")
         break
