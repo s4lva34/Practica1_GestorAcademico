@@ -63,6 +63,8 @@ while True:
             suma_medias = 0
             aprobados = 0
             suspensos = 0
+            mejor_media = -1
+            nombre_mejor_media = ""
             for alumno in alumnado:
                 media = calcular_media(alumno["notas"])
                 suma_medias += media
@@ -70,8 +72,12 @@ while True:
                     aprobados += 1
                 else:
                     suspensos += 1
+                if mejor_media < media:
+                    mejor_media = media
+                    nombre_mejor_media = alumno["nombre"]
             print(
                 f"Alumnos registrados: {len(alumnado)} | Media global: {suma_medias / len(alumnado):.2f} | Aprobados: {aprobados} | Suspensos: {suspensos}")
+            print(f"Mejor media: {mejor_media:.2f} | Nombre del alumno: {nombre_mejor_media}")
     elif opcion == "4":
         print("Pendiente: Buscar alumno.")
     elif opcion == "5":
