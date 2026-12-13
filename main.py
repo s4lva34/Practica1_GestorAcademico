@@ -1,5 +1,5 @@
 from miapp.datos import calcular_media
-from miapp.utilidades import pedir_texto
+from miapp.utilidades import pedir_texto, pedir_nota
 nombre_usuario = pedir_texto("¿Cuál es tu nombre? ")
 print(f"Hola, {nombre_usuario}")
 alumnado = []
@@ -15,17 +15,8 @@ while True:
         nombre_alumno = pedir_texto("Introduce el nombre del alumno/a: ")
         notas = []
         for i in range(3):
-            while True:
-                try:
-                    nota = float(input(f"Introduce nota {i + 1} del alumno/a: "))
-                except ValueError:
-                    print("Inserte una nota numérica.")
-                else:
-                    if nota >= 0 and nota <= 10:
-                        notas.append(nota)
-                        break
-                    else:
-                        print("Inserte una nota entre 0 y 10.")
+            nota = pedir_nota(f"Introduce nota {i + 1} del alumno/a: ")
+            notas.append(nota)
         alumno = {"nombre": nombre_alumno, "notas": notas}
         alumnado.append(alumno)
 
