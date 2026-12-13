@@ -60,7 +60,7 @@ while True:
         if alumnado == []:
             print("Sin alumnos registrados no hay estadísticas para mostrar.")
         else:
-            print("Aqui van las estadísticas.")
+            print(f"Alumnos registrados: {len(alumnado)} |")
     elif opcion == "4":
         print("Pendiente: Buscar alumno.")
     elif opcion == "5":
