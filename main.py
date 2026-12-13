@@ -1,8 +1,4 @@
-def calcular_media(notas):
-    # len(notas) para que siempre se divida entre las notas que haya, si coloco / 3 siempre se divide entre 3
-    return sum(notas) / len(notas)
-
-
+from miapp.datos import calcular_media
 while True:
     nombre_usuario = input("¿Cuál es tu nombre? ")
     nombre_usuario = nombre_usuario.strip().capitalize()
