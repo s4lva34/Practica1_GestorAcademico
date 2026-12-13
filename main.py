@@ -61,10 +61,17 @@ while True:
             print("Sin alumnos registrados no hay estadísticas para mostrar.")
         else:
             suma_medias = 0
+            aprobados = 0
+            suspensos = 0
             for alumno in alumnado:
                 media = calcular_media(alumno["notas"])
                 suma_medias += media
-            print(f"Alumnos registrados: {len(alumnado)} | Media global: {suma_medias / len(alumnado):.2f}")
+                if media >= 5:
+                    aprobados += 1
+                else:
+                    suspensos += 1
+            print(
+                f"Alumnos registrados: {len(alumnado)} | Media global: {suma_medias / len(alumnado):.2f} | Aprobados: {aprobados} | Suspensos: {suspensos}")
     elif opcion == "4":
         print("Pendiente: Buscar alumno.")
     elif opcion == "5":
