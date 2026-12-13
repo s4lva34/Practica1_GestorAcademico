@@ -1,11 +1,6 @@
 from miapp.datos import calcular_media
-while True:
-    nombre_usuario = input("¿Cuál es tu nombre? ")
-    nombre_usuario = nombre_usuario.strip().capitalize()
-    if nombre_usuario == "":
-        print("Debe introducir un nombre.")
-    else:
-        break
+from miapp.utilidades import pedir_texto
+nombre_usuario = pedir_texto("¿Cuál es tu nombre? ")
 print(f"Hola, {nombre_usuario}")
 alumnado = []
 while True:
@@ -17,13 +12,7 @@ while True:
     print("5. Salir.")
     opcion = input("Elige una opción: ")
     if opcion == "1":
-        while True:
-            nombre_alumno = input("Introduce el nombre del alumno/a: ").strip().capitalize()
-            if nombre_alumno == "":
-                print("Debe introducir un nombre.")
-            else:
-
-                break
+        nombre_alumno = pedir_texto("Introduce el nombre del alumno/a: ")
         notas = []
         for i in range(3):
             while True:
