@@ -1,4 +1,4 @@
-from miapp.datos import calcular_media
+from miapp.datos import calcular_media, esta_aprobado
 from miapp.utilidades import pedir_texto, pedir_nota
 nombre_usuario = pedir_texto("¿Cuál es tu nombre? ")
 print(f"Hola, {nombre_usuario}")
@@ -27,7 +27,7 @@ while True:
         else:
             for alumno in alumnado:
                 media = calcular_media(alumno["notas"])
-                if media >= 5:
+                if esta_aprobado(media):
                     resultado = "Aprobado"
                 else:
                     resultado = "Suspenso"
@@ -44,7 +44,7 @@ while True:
             for alumno in alumnado:
                 media = calcular_media(alumno["notas"])
                 suma_medias += media
-                if media >= 5:
+                if esta_aprobado(media):
                     aprobados += 1
                 else:
                     suspensos += 1
@@ -60,7 +60,7 @@ while True:
         for alumno in alumnado:
             if alumno["nombre"] == nombre_buscado:
                 media = calcular_media(alumno['notas'])
-                if media >= 5:
+                if esta_aprobado(media):
                     resultado = "Aprobado"
                 else:
                     resultado = "Suspenso"
