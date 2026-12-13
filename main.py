@@ -57,7 +57,10 @@ while True:
                     resultado = "Suspenso"
                 print(f"Nombre: {alumno['nombre']} | {resultado} | Media: {media:.2f}")
     elif opcion == "3":
-        print("Pendiente: Mostrar estadísticas.")
+        if alumnado == []:
+            print("Sin alumnos registrados no hay estadísticas para mostrar.")
+        else:
+            print("Aqui van las estadísticas.")
     elif opcion == "4":
         print("Pendiente: Buscar alumno.")
     elif opcion == "5":
